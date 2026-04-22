@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UniEsbam Connect - Plataforma Acadêmica Inteligente</title>
+  <link rel="icon" type="image/svg+xml" href="assets/img/logo.svg" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <div id="loadingScreen" class="loading-screen">
+    <div class="loading-card">
+      <img src="assets/img/logo.svg" alt="Logo UniEsbam Connect" class="loading-logo" />
+      <h1>UniEsbam Connect</h1>
+      <p>Carregando plataforma acadêmica inteligente...</p>
+      <div class="loading-bar">
+        <span></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="phone-frame">
+    <div class="phone-notch"></div>
+
+    <div class="app-shell" id="homeScreen">
+      <header class="hero">
+        <div class="container hero-wrap">
+          <div class="hero-card glass">
+            <div class="hero-badge">● UniEsbam Connect</div>
+            <img src="assets/img/logo.svg" alt="Logo do app" class="hero-logo" />
+            <h1>Plataforma Acadêmica Inteligente da UniEsbam</h1>
+            <p>Organização, comunicação, tarefas, avisos e apoio por chatbot em um só lugar.</p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" onclick="showLogin('aluno')">Entrar como aluno</button>
+              <button class="btn btn-secondary" onclick="showLogin('professor')">Entrar como professor</button>
+            </div>
+          </div>
+
+          <div class="hero-side glass">
+            <div class="mini-stats">
+              <div class="mini-box">
+                <strong id="statAlunos">50</strong>
+                <span>Alunos cadastrados</span>
+              </div>
+              <div class="mini-box">
+                <strong id="statProf">8</strong>
+                <span>Professores cadastrados</span>
+              </div>
+              <div class="mini-box">
+                <strong>2</strong>
+                <span>Perfis de acesso</span>
+              </div>
+              <div class="mini-box">
+                <strong>100%</strong>
+                <span>Responsivo</span>
+              </div>
+            </div>
+            <div class="welcome-chip">Visual moderno • demonstração acadêmica • estilo app</div>
+          </div>
+        </div>
+      </header>
+
+      <section class="auth-area">
+        <div class="container">
+          <div class="auth-grid">
+            <div class="choice glass">
+              <h2>Área do Aluno</h2>
+              <p>Consulte tarefas, avisos, mensagens e use o chatbot para estudos.</p>
+              <button class="btn btn-primary" onclick="showLogin('aluno')">Abrir login do aluno</button>
+            </div>
+
+            <div class="choice glass">
+              <h2>Área do Professor</h2>
+              <p>Envie avisos, publique atividades, acompanhe a turma e responda mensagens.</p>
+              <button class="btn btn-primary" onclick="showLogin('professor')">Abrir login do professor</button>
+            </div>
+          </div>
+
+          <div class="glass login-box hidden" id="loginAlunoCard">
+            <img src="assets/img/logo.svg" alt="Logo" class="login-logo" />
+            <h2>Login do Aluno</h2>
+            <p class="muted">Selecione um aluno da turma para entrar na demonstração.</p>
+
+            <label for="alunoSelect">Aluno</label>
+            <select id="alunoSelect"></select>
+
+            <label for="alunoSenha">Senha</label>
+            <input id="alunoSenha" type="password" value="123456" />
+
+            <div class="row">
+              <button class="btn btn-primary" onclick="loginAluno()">Entrar</button>
+              <button class="btn btn-secondary" onclick="backHome()">Voltar</button>
+            </div>
+
+            <div class="note">Senha demonstrativa: 123456</div>
+          </div>
+
+          <div class="glass login-box hidden" id="loginProfessorCard">
+            <img src="assets/img/logo.svg" alt="Logo" class="login-logo" />
+            <h2>Login do Professor</h2>
+            <p class="muted">Selecione um professor para abrir a área docente.</p>
+
+            <label for="professorSelect">Professor</label>
+            <select id="professorSelect"></select>
+
+            <label for="professorSenha">Senha</label>
+            <input id="professorSenha" type="password" value="123456" />
+
+            <div class="row">
+              <button class="btn btn-primary" onclick="loginProfessor()">Entrar</button>
+              <button class="btn btn-secondary" onclick="backHome()">Voltar</button>
+            </div>
+
+            <div class="note">Senha demonstrativa: 123456</div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="dashboard hidden" id="alunoDashboard">
+      <div class="mobile-top glass">
+        <strong>Área do Aluno</strong>
+        <button class="menu-btn" onclick="toggleSidebar('alunoSidebar')">Menu</button>
+      </div>
+
+      <aside class="sidebar" id="alunoSidebar">
+        <div class="brand">
+          <img src="assets/img/logo.svg" alt="Logo" class="brand-logo" />
+          <span>UniEsbam Connect</span>
+        </div>
+
+        <div class="profile">
+          <strong id="alunoNomeSidebar"></strong>
+          <small id="alunoCursoSidebar"></small>
+        </div>
+
+        <button class="nav-btn active" onclick="showAlunoSection('alunoInicio', this)">Início</button>
+        <button class="nav-btn" onclick="showAlunoSection('alunoTarefas', this)">Tarefas</button>
+        <button class="nav-btn" onclick="showAlunoSection('alunoAvisos', this)">Avisos</button>
+        <button class="nav-btn" onclick="showAlunoSection('alunoMensagens', this)">Mensagens</button>
+        <button class="nav-btn" onclick="showAlunoSection('alunoColegas', this)">Colegas</button>
+        <button class="nav-btn" onclick="showAlunoSection('alunoChatbot', this)">Chatbot</button>
+        <button class="nav-btn nav-logout" onclick="logout()">Sair</button>
+      </aside>
+
+      <main class="main">
+        <div id="alunoInicio" class="aluno-section">
+          <div class="topbar">
+            <div>
+              <h2>Painel do Aluno</h2>
+              <p id="alunoSaudacao"></p>
+            </div>
+            <button class="btn btn-secondary" onclick="logout()">Encerrar demonstração</button>
+          </div>
+
+          <div class="cards-3">
+            <div class="kpi blue">
+              <h3>Tarefas cadastradas</h3>
+              <strong id="kpiAlunoTarefas">0</strong>
+              <span>Atividades, trabalhos e provas</span>
+            </div>
+            <div class="kpi green">
+              <h3>Avisos recebidos</h3>
+              <strong id="kpiAlunoAvisos">0</strong>
+              <span>Gerais e individuais</span>
+            </div>
+            <div class="kpi orange">
+              <h3>Professores disponíveis</h3>
+              <strong id="kpiAlunoProfessores">0</strong>
+              <span>Contato direto pela plataforma</span>
+            </div>
+          </div>
+
+          <div class="cards-2">
+            <div class="panel glass">
+              <div class="panel-head"><h3>Próximas atividades</h3></div>
+              <div class="list" id="listaTarefasResumo"></div>
+            </div>
+            <div class="panel glass">
+              <div class="panel-head"><h3>Avisos recentes</h3></div>
+              <div class="list" id="listaAvisosResumo"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="alunoTarefas" class="aluno-section hidden">
+          <div class="topbar">
+            <div>
+              <h2>Tarefas e Prazos</h2>
+              <p>Acompanhe suas atividades por disciplina.</p>
+            </div>
+          </div>
+          <div class="panel glass">
+            <div class="list" id="listaTarefasCompleta"></div>
+          </div>
+        </div>
+
+        <div id="alunoAvisos" class="aluno-section hidden">
+          <div class="topbar">
+            <div>
+              <h2>Avisos Recebidos</h2>
+              <p>Mensagens gerais da turma e avisos individuais.</p>
+            </div>
+          </div>
+          <div class="panel glass">
+            <div class="list" id="listaAvisosCompleta"></div>
+          </div>
+        </div>
+
+        <div id="alunoMensagens" class="aluno-section hidden">
+          <div class="topbar">
+            <div>
+              <h2>Falar com Professor</h2>
+              <p>Escolha um professor e envie uma mensagem interna.</p>
+            </div>
+          </div>
+
+          <div class="split">
+            <div class="panel glass">
+              <label for="destinatarioProfessor">Professor</label>
+              <select id="destinatarioProfessor"></select>
+
+              <label for="mensagemAlunoTexto">Mensagem</label>
+              <textarea id="mensagemAlunoTexto" placeholder="Digite sua dúvida, pedido ou observação..."></textarea>
+
+              <button class="btn btn-primary" onclick="enviarMensagemAluno()">Enviar mensagem</button>
+            </div>
+
+            <div class="panel glass">
+              <div class="panel-head"><h3>Histórico de mensagens</h3></div>
+              <div class="list" id="historicoMensagensAluno"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="alunoColegas" class="aluno-section hidden">
+          <div class="topbar">
+            <div>
+              <h2>Lista de Colegas</h2>
+              <p>Visualização da turma para a demonstração.</p>
+            </div>
+          </div>
+          <div class="panel glass">
+            <div class="list" id="listaColegas"></div>
+          </div>
+        </div>
+
+        <div id="alunoChatbot" class="aluno-section hidden">
+          <div class="topbar">
+            <div>
+              <h2>Chatbot de Estudo</h2>
+              <p>Tire dúvidas sobre matérias, prazos, apresentação e organização.</p>
+            </div>
+          </div>
+          <div class="panel glass chat-box">
+            <div class="chat-messages" id="chatAlunoMensagens"></div>
+            <div class="chat-actions">
+              <input id="chatAlunoInput" type="text" placeholder="Ex.: O que estudar para Redes de Computadores?" />
+              <button class="btn btn-primary" onclick="enviarChatAluno()">Enviar</button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </section>
+
+    <section class="dashboard hidden" id="professorDashboard">
+      <div class="mobile-top glass">
+        <strong>Área do Professor</strong>
+        <button class="menu-btn" onclick="toggleSidebar('professorSidebar')">Menu</button>
+      </div>
+
+      <aside class="sidebar" id="professorSidebar">
+        <div class="brand">
+          <img src="assets/img/logo.svg" alt="Logo" class="brand-logo" />
+          <span>UniEsbam Connect</span>
+        </div>
+
+        <div class="profile">
+          <strong id="professorNomeSidebar"></strong>
+          <small id="professorDisciplinaSidebar"></small>
+        </div>
+
+        <button class="nav-btn active" onclick="showProfessorSection('professorInicio', this)">Início</button>
+        <button class="nav-btn" onclick="showProfessorSection('professorAvisos', this)">Avisos</button>
+        <button class="nav-btn" onclick="showProfessorSection('professorTarefas', this)">Cadastrar tarefas</button>
+        <button class="nav-btn" onclick="showProfessorSection('professorMensagens', this)">Mensagens</button>
+        <button class="nav-btn" onclick="showProfessorSection('professorTurma', this)">Turma</button>
+        <button class="nav-btn" onclick="showProfessorSection('professorChatbot', this)">Chatbot</button>
+        <button class="nav-btn nav-logout" onclick="logout()">Sair</button>
+      </aside>
+
+      <main class="main">
+        <div id="professorInicio" class="prof-section">
+          <div class="topbar">
+            <div>
+              <h2>Painel do Professor</h2>
+              <p id="professorSaudacao"></p>
+            </div>
+            <button class="btn btn-secondary" onclick="logout()">Encerrar demonstração</button>
+          </div>
+
+          <div class="cards-3">
+            <div class="kpi blue">
+              <h3>Tarefas publicadas</h3>
+              <strong id="kpiProfTarefas">0</strong>
+              <span>Atividades desta disciplina</span>
+            </div>
+            <div class="kpi green">
+              <h3>Avisos enviados</h3>
+              <strong id="kpiProfAvisos">0</strong>
+              <span>Turma inteira e individuais</span>
+            </div>
+            <div class="kpi pink">
+              <h3>Mensagens recebidas</h3>
+              <strong id="kpiProfMensagens">0</strong>
+              <span>Contato direto dos alunos</span>
+            </div>
+          </div>
+
+          <div class="cards-2">
+            <div class="panel glass">
+              <div class="panel-head"><h3>Últimos avisos</h3></div>
+              <div class="list" id="listaAvisosProfessorResumo"></div>
+            </div>
+            <div class="panel glass">
+              <div class="panel-head"><h3>Últimas mensagens de alunos</h3></div>
+              <div class="list" id="listaMensagensProfessorResumo"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="professorAvisos" class="prof-section hidden">
+          <div class="topbar">
+            <div>
+              <h2>Enviar Avisos</h2>
+              <p>Envie para toda a turma ou apenas para um aluno específico.</p>
+            </div>
+          </div>
+
+          <div class="split">
+            <div class="panel glass">
+              <label for="tipoAviso">Destino</label>
+              <select id="tipoAviso" onchange="toggleAvisoDestino()">
+                <option value="turma">Aviso para a turma toda</option>
+                <option value="individual">Aviso para aluno específico</option>
+              </select>
+
+              <div id="destinoAlunoBox" class="hidden">
+                <label for="alunoDestinoAviso">Aluno</label>
+                <select id="alunoDestinoAviso"></select>
+              </div>
+
+              <label for="tituloAviso">Título</label>
+              <input id="tituloAviso" type="text" placeholder="Ex.: Entrega do trabalho" />
+
+              <label for="textoAviso">Conteúdo</label>
+              <textarea id="textoAviso" placeholder="Digite o aviso..."></textarea>
+
+              <button class="btn btn-primary" onclick="enviarAvisoProfessor()">Enviar aviso</button>
+            </div>
+
+            <div class="panel glass">
+              <div class="panel-head"><h3>Histórico de avisos</h3></div>
+              <div class="list" id="historicoAvisosProfessor"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="professorTarefas" class="prof-section hidden">
+          <div class="topbar">
+            <div>
+              <h2>Cadastrar Atividades</h2>
+              <p>Cadastre atividade, trabalho ou prova com data e horário.</p>
+            </div>
+          </div>
+
+          <div class="split">
+            <div class="panel glass">
+              <label for="tituloTarefa">Título da atividade</label>
+              <input id="tituloTarefa" type="text" placeholder="Ex.: Lista de exercícios 1" />
+
+              <label for="tipoTarefa">Tipo</label>
+              <select id="tipoTarefa">
+                <option>Atividade</option>
+                <option>Trabalho</option>
+                <option>Prova</option>
+              </select>
+
+              <label for="materiaTarefa">Disciplina</label>
+              <input id="materiaTarefa" type="text" />
+
+              <label for="descricaoTarefa">Descrição</label>
+              <textarea id="descricaoTarefa" placeholder="Descrição da atividade..."></textarea>
+
+              <label for="prazoTarefa">Prazo</label>
+              <input id="prazoTarefa" type="datetime-local" />
+
+              <button class="btn btn-primary" onclick="cadastrarTarefaProfessor()">Publicar atividade</button>
+            </div>
+
+            <div class="panel glass">
+              <div class="panel-head"><h3>Atividades publicadas</h3></div>
+              <div class="list" id="historicoTarefasProfessor"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="professorMensagens" class="prof-section hidden">
+          <div class="topbar">
+            <div>
+              <h2>Mensagens dos Alunos</h2>
+              <p>Visualize tudo o que foi enviado ao professor.</p>
+            </div>
+          </div>
+
+          <div class="panel glass table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Aluno</th>
+                  <th>Professor</th>
+                  <th>Mensagem</th>
+                  <th>Horário</th>
+                </tr>
+              </thead>
+              <tbody id="tabelaMensagensProfessor"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="professorTurma" class="prof-section hidden">
+          <div class="topbar">
+            <div>
+              <h2>Alunos da Turma</h2>
+              <p>Lista completa da turma usada na demonstração.</p>
+            </div>
+          </div>
+          <div class="panel glass">
+            <div class="list" id="listaTurmaProfessor"></div>
+          </div>
+        </div>
+
+        <div id="professorChatbot" class="prof-section hidden">
+          <div class="topbar">
+            <div>
+              <h2>Chatbot do Professor</h2>
+              <p>Consulte informações sobre avisos, tarefas, mensagens e apresentação.</p>
+            </div>
+          </div>
+
+          <div class="panel glass chat-box">
+            <div class="chat-messages" id="chatProfessorMensagens"></div>
+            <div class="chat-actions">
+              <input id="chatProfessorInput" type="text" placeholder="Ex.: Quantas tarefas estão cadastradas?" />
+              <button class="btn btn-primary" onclick="enviarChatProfessor()">Enviar</button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </section>
+  </div>
+
+  <script src="assets/js/script.js"></script>
+</body>
+</html>
